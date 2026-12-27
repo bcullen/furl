@@ -1,5 +1,7 @@
 # Furl
 
+![Overlapping ribbons of pastel color bands, thinly outlined in black, fanning out from a point at the bottom of the canvas](screenshot.png)
+
 Generator for wide flowing ribbons cut into many touching bands of color, as SVG.
 
 https://bcullen.github.io/furl/
