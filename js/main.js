@@ -5,6 +5,7 @@ import { decodeDesign } from './share.js';
 import { randomDesign } from './random.js';
 import { initEditor } from './editor.js';
 import { initPanels } from './panels.js';
+import { initPage } from './page.js';
 import { initTopbar } from './topbar.js';
 import { toast } from '../tool-ui/js/output.js';
 import { takeShared } from '../tool-ui/js/link.js';
@@ -12,6 +13,9 @@ import { markPristine, openShared } from '../tool-ui/js/designs.js';
 
 storage.setErrorHandler((msg) => toast(msg, 'error'));
 const onBadLink = () => toast('This share link is damaged or can’t be read', 'error');
+
+// Before reading the link, so the top bar is there from the start.
+initPage();
 
 // Read before anything is drawn, so another design doesn't flash up first.
 const shared = await takeShared(decodeDesign, onBadLink);
