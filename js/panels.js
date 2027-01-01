@@ -4,6 +4,7 @@ import * as store from './state.js';
 import { LIMITS } from './state.js';
 import { SEQUENCES } from './palettes.js';
 import { randomRibbon, uid } from './random.js';
+import { randomOptions } from './randomize.js';
 import { moveRibbon, setWidth, twistAt, widthOf } from './edit.js';
 import { editRibbon, deleteRibbon, deleteStation } from './editor.js';
 import { $, setVal, setSyncAll, bindSlider, syncSlider, bindColorPair, numOrNull, resync, requestSync, initGroups } from '../tool-ui/js/dom.js';
@@ -23,7 +24,7 @@ function initRibbonActions() {
     store.update((d) => { d.ribbons.splice(at, 0, r); });
     store.setUI({ ribbonId: r.id, stationIndex: null });
   };
-  $('layer-add').addEventListener('click', () => add(randomRibbon(store.getDesign())));
+  $('layer-add').addEventListener('click', () => add(randomRibbon(store.getDesign(), randomOptions())));
   $('rb-dup').addEventListener('click', () => {
     const { ribbons } = store.getDesign();
     const r = store.selectedRibbon();
@@ -33,7 +34,7 @@ function initRibbonActions() {
     add(copy, ribbons.indexOf(r) + 1);
   });
   $('rb-random').addEventListener('click', () => {
-    const { id, name, hidden, ...rest } = randomRibbon(store.getDesign());
+    const { id, name, hidden, ...rest } = randomRibbon(store.getDesign(), randomOptions());
     editRibbon((r) => Object.assign(r, rest));
     store.setUI({ stationIndex: null });
   });

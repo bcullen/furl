@@ -23,8 +23,15 @@
 </head>
 <body>
   <div class="app">
-    <!-- Top bar: filled in by js/page.js. -->
-    <header class="topbar"></header>
+    <!-- Top bar: js/page.js adds the rest, on both sides of this. -->
+    <header class="topbar">
+      <div class="menu-wrap">
+        <button id="random-settings-btn" class="btn icon" title="Randomize settings" aria-label="Randomize settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="random-pane">
+          <svg data-icon="settings"></svg>
+        </button>
+        <div id="random-pane" class="menu right rnd-pane" role="dialog" aria-label="Randomize settings" hidden></div>
+      </div>
+    </header>
 
     <!-- Tools and view controls, plus transforms of the selected ribbon. -->
     <nav class="rail" aria-label="Tools">

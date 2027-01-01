@@ -10,7 +10,7 @@ Furl is a companion to [Mandrel](https://github.com/bcullen/mandrel), which draw
 
 ## Features
 
-- **Randomize all** makes a composition of overlapping ribbons that fan out from a point just off the canvas.
+- **Randomize all** makes a composition of overlapping ribbons that fan out from a point just off the canvas. The settings button beside it chooses what it makes: how many ribbons, how far they curl and spread, their bands, how often one ends in steps, and which palette they use. **Add a ribbon** and **Randomize this ribbon** follow the same settings, which are kept in your browser.
 - Click a ribbon to select it, and drag it to move it. A ribbon has 2–8 **stations** along its length, each with a round handle on either edge and a square one that moves both. **Double-click** the ribbon to add a station; **Delete** removes the selected one.
 - With the **Hand** tool (H), drag anywhere to move all the ribbons as one. **Shift** keeps the move horizontal or vertical; **Alt** snaps to the grid. Hold **Space** to use it for a moment; **V** goes back to **Select**.
 - The rail left of the canvas flips the selected ribbon horizontally or vertically, or rotates it by ±15°.

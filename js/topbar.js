@@ -1,14 +1,15 @@
-// Furl's top bar: the shared one (see tool-ui/js/topbar.js), and ⌘Z and ⇧⌘Z.
+// Furl's top bar: the shared one (see tool-ui/js/topbar.js), the randomize settings pane, and ⌘Z and ⇧⌘Z.
 import * as store from './state.js';
 import * as storage from './storage.js';
 import { renderSVG } from './render.js';
 import { randomDesign } from './random.js';
 import { shareURL } from './share.js';
+import { initRandomizePane, randomOptions } from './randomize.js';
 import * as topbar from '../tool-ui/js/topbar.js';
 
 /** A new design on the same canvas; the outline and a transparent background are choices to keep. */
 function randomize({ canvas, outline }) {
-  const d = randomDesign(canvas.width, canvas.height);
+  const d = randomDesign(canvas.width, canvas.height, { ...randomOptions(), background: canvas.background });
   if (canvas.background === 'transparent') d.canvas.background = 'transparent';
   return { ...d, outline: { ...outline } };
 }
@@ -33,5 +34,6 @@ export function initTopbar() {
     // Deselecting shows the canvas's settings.
     showCanvas: () => store.setUI({ ribbonId: null, stationIndex: null }),
   });
+  initRandomizePane();
   document.addEventListener('keydown', onKeyDown);
 }
