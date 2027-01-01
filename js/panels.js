@@ -75,6 +75,7 @@ function initColors() {
     store,
     builtin: SEQUENCES,
     noun: 'ribbon',
+    maxColors: LIMITS.colors,
     getColors: () => store.selectedRibbon()?.colors ?? null,
     apply: (p) => editRibbon((r) => { r.colors = p.colors.slice(0, LIMITS.colors); }),
   });

@@ -16,6 +16,7 @@ Furl is a companion to [Mandrel](https://github.com/bcullen/mandrel), which draw
 - The rail left of the canvas flips the selected ribbon horizontally or vertically, or rotates it by ±15°.
 - For each station: its width (0 pinches the ribbon to a point), and **Twist here**, which turns the ribbon over.
 - For each ribbon: the number of bands, how uneven their widths are, how far apart they stop at the end of the ribbon (**Stepped end**), and up to 24 colors that are blended across the bands. **Reshuffle** picks new widths and steps.
+- **Import colors**, under the palettes, takes hex values separated by spaces (`#f6c445 #e4572e #4a1942`). Apply them to the selected ribbon, or name them to save a new palette.
 - With nothing selected: canvas size, background, and the outline round every band.
 - Ribbons often run well past the canvas. **−** shows more of the space around it, to reach their far ends; **0** goes back.
 - Export an `.svg` file, copy the SVG code, or copy a share link that holds the whole design. Your current design is autosaved in the browser, and you can save named ones from the Designs menu.

@@ -179,6 +179,20 @@
                 <button type="submit" class="btn icon primary" title="Save palette" aria-label="Save palette"><svg data-icon="check"></svg></button>
                 <button type="button" id="palette-save-cancel" class="btn icon" title="Cancel" aria-label="Cancel"><svg data-icon="close"></svg></button>
               </form>
+              <form class="palette-import" id="palette-import-form" hidden>
+                <label class="field">Hex colors, separated by spaces
+                  <textarea id="palette-import-hexes" class="mono" rows="3" placeholder="#f6c445 #e4572e #4a1942" spellcheck="false" autocomplete="off"></textarea>
+                </label>
+                <span id="palette-import-preview" class="swatches" aria-hidden="true" hidden></span>
+                <div class="row">
+                  <button type="button" id="palette-import-apply" class="btn primary grow" title="Replace this ribbon’s colors with these">Apply to ribbon</button>
+                  <button type="button" id="palette-import-cancel" class="btn">Cancel</button>
+                </div>
+                <div class="row">
+                  <input id="palette-import-name" type="text" class="grow" placeholder="Palette name" maxlength="60" aria-label="New palette name" autocomplete="off">
+                  <button type="button" id="palette-import-save" class="btn">Save palette</button>
+                </div>
+              </form>
             </div>
           </details>
         </div>
